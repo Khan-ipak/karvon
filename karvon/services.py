@@ -108,12 +108,17 @@ def gate_in(session: Session, data: GateInData) -> Visit:
     if not plate:
         raise DomainError("invalid_plate", "Plate number is required")
 
+    country = data.country
+    if country and not (len(country) == 2 and country.isascii() and country.isalpha()):
+        raise DomainError("invalid_country", "Country code must contain exactly two letters (A-Z)")
+
     vehicle = session.scalar(select(Vehicle).where(Vehicle.plate_number == plate))
     if vehicle is None:
         vehicle = Vehicle(plate_number=plate)
         session.add(vehicle)
     vehicle.trailer_number = data.trailer_number or vehicle.trailer_number
-    vehicle.country = (data.country or vehicle.country or "").upper()[:2] or None
+    if country:
+        vehicle.country = country.upper()
 
     on_site = session.scalar(
         select(Visit).where(Visit.vehicle == vehicle, Visit.status.not_in([VisitStatus.exited]))

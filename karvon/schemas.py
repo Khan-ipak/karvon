@@ -17,7 +17,7 @@ class ORM(BaseModel):
 class GateIn(BaseModel):
     plate_number: str = Field(min_length=1, max_length=32, examples=["01A123BC"])
     trailer_number: str | None = Field(default=None, max_length=32)
-    country: str | None = Field(default=None, max_length=2, examples=["UZ"])
+    country: str | None = Field(default=None, examples=["UZ"])
     driver_name: str = Field(min_length=1, max_length=128)
     driver_passport: str = Field(min_length=1, max_length=32)
     driver_phone: str | None = Field(default=None, max_length=32)
