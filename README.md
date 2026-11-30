@@ -19,7 +19,7 @@ Built for dry ports, border truck terminals, TIR parks and cross-dock warehouses
 Uzbekistan–Afghanistan crossing, where trucks from Afghanistan and Pakistan are
 parked, transloaded, weighed, cleared and released every day.
 
-> **Status: alpha (v0.4).** The core visit flow works end to end, with users, roles, reports, PDF documents and a weighbridge connection. Feedback and
+> **Status: alpha (v0.5).** The core visit flow works end to end, with users, roles, reports, PDF documents and a weighbridge connection. Feedback and
 > contributors are very welcome. See the [roadmap](#roadmap).
 
 ![Karvon dashboard: trucks on site, their status, yard slot and amount due](docs/img/dashboard.png)
@@ -43,7 +43,7 @@ parked, transloaded, weighed, cleared and released every day.
   </tr>
 </table>
 
-<p align="center"><sub>Interface in English, Russian and Uzbek. <a href="docs/img/dashboard-ru.png">Russian screenshot</a></sub></p>
+<p align="center"><sub>Interface in English, Russian, Uzbek and Turkish. <a href="docs/img/dashboard-ru.png">Russian screenshot</a></sub></p>
 
 ## Why
 
@@ -61,7 +61,7 @@ self-hosted system that models how a truck terminal really works:
 - **Billing.** Configurable tariffs for parking per day, per tonne and per service.
   A truck can't leave until everything is done, cleared and paid.
 - **Documents.** A filled CMR consignment note and an invoice as PDF, ready to print.
-- **Multilingual.** English, Russian and Uzbek are included. Add a language with one JSON file.
+- **Multilingual.** English, Russian, Uzbek and Turkish are included. Add a language with one JSON file.
 - **REST API** with OpenAPI docs at `/docs`, so you can connect cameras, scales or your ERP.
 
 ## Quick start
@@ -198,7 +198,7 @@ lifecycle are in [`docs/architecture.md`](docs/architecture.md).
 | `KARVON_PUBLIC_DEMO`      | `0`                      | Public demo: shows a banner and blocks changes to users and passwords |
 | `KARVON_ADMIN_PASSWORD`   | —                        | On startup, create user `KARVON_ADMIN_USERNAME` (default `admin`) with this password if it doesn't exist |
 | `KARVON_TERMINAL_NAME`    | `Demo Border Terminal`   | Shown in the UI                  |
-| `KARVON_DEFAULT_LANGUAGE` | `en`                     | `en`, `ru`, `uz`, …              |
+| `KARVON_DEFAULT_LANGUAGE` | `en`                     | `en`, `ru`, `uz`, `tr`, …              |
 | `KARVON_CURRENCY`         | `USD`                    | Display currency                 |
 | `KARVON_TERMINAL_ADDRESS` | —                        | Address and tax number printed on invoices (`\n` for a new line) |
 | `KARVON_TIMEZONE`         | `UTC`                    | Terminal time zone (IANA name, e.g. `Asia/Tashkent`). Times are shown and reports are grouped by day in it |
@@ -209,7 +209,7 @@ lifecycle are in [`docs/architecture.md`](docs/architecture.md).
 ## Roadmap
 
 - [x] Gate, yard, operations, warehouse, weighbridge, billing
-- [x] EN / RU / UZ interface
+- [x] EN / RU / UZ / TR interface
 - [x] Users, roles and audit log
 - [x] Database migrations (Alembic)
 - [x] Reports: dwell time, throughput, revenue
@@ -217,7 +217,7 @@ lifecycle are in [`docs/architecture.md`](docs/architecture.md).
 - [x] CMR and invoice PDFs
 - [x] Weighbridge connection (RS-232 / TCP)
 - [ ] ANPR camera at the gate
-- [ ] More languages: Turkish, Dari, Pashto, Kazakh, Tajik
+- [ ] More languages: Dari, Pashto, Kazakh, Tajik
 
 Have a terminal with a different process? [Open an issue](https://github.com/Khan-ipak/karvon/issues).
 Real-world processes shape the roadmap.
