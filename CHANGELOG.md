@@ -4,6 +4,24 @@ All notable changes to Karvon. Dates are UTC.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-30
+
+### Added
+
+- **Turkish interface** (#1, #45), by @vefadik93-stack.
+
+### Changed
+
+- The country code at the gate must be two Latin letters (#22, #46), by
+  @vefadik93-stack. Lower case is accepted and blank is still allowed; anything
+  else is refused with 409 `invalid_country`. Before, the first two characters of
+  any text were kept.
+
+### Upgrading
+
+No database changes. API clients that send a malformed `country` (such as `U1`)
+now get an error, and codes longer than two characters get 409 instead of 422.
+
 ## [0.4.0] - 2026-11-26
 
 ### Added
@@ -94,7 +112,8 @@ First public release: gate in/out, yard, direct transfer and warehouse
 operations, stock, customs flag, weighbridge, tariffs and billing, EN/RU/UZ UI,
 REST API.
 
-[Unreleased]: https://github.com/Khan-ipak/karvon/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/Khan-ipak/karvon/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/Khan-ipak/karvon/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Khan-ipak/karvon/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Khan-ipak/karvon/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/Khan-ipak/karvon/compare/v0.2.0...v0.2.1

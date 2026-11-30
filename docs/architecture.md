@@ -12,7 +12,7 @@ Diagrams live next to it in [`architecture.puml`](architecture.puml).
 2. **Process first.** The truck visit is the central object. Everything else
    (yard, operations, weighing, billing) hangs off a visit.
 3. **Configurable, not hard-coded.** Operation types, tariffs and yard layout are data.
-4. **Multilingual from day one.** EN / RU / UZ out of the box; other languages are JSON files.
+4. **Multilingual from day one.** EN / RU / UZ / TR out of the box; other languages are JSON files.
 5. **Boring tech.** Python, FastAPI, SQLAlchemy, PostgreSQL, server-rendered HTML forms.
    No build step for the frontend, so contributors can start in minutes.
 
