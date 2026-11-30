@@ -2,6 +2,8 @@
 
 from decimal import Decimal
 
+import pytest
+
 from tests.conftest import gate_in
 
 API = "/api/v1"
@@ -11,6 +13,18 @@ def post(client, path, json=None, status=200):
     r = client.post(API + path, json=json or {})
     assert r.status_code == status, r.text
     return r.json()
+
+
+@pytest.mark.parametrize(("country", "expected"), [("AT", "AT"), ("tr", "TR"), ("", None)])
+def test_gate_country(client, country, expected):
+    assert gate_in(client, country=country)["vehicle"]["country"] == expected
+
+
+@pytest.mark.parametrize("country", ["U1", "?", "AUT", "ß", "İT"])
+def test_gate_rejects_invalid_country(client, country):
+    body = {"plate_number": "W123", "driver_name": "Test", "driver_passport": "P1"}
+    error = post(client, "/visits", body | {"country": country}, status=409)
+    assert error["code"] == "invalid_country"
 
 
 def test_direct_transfer_full_cycle(client):
@@ -59,6 +73,7 @@ def test_direct_transfer_full_cycle(client):
     assert free_again["slot"]["label"] == "A-01"
     again = gate_in(client, "LHR-8830", "PK1")
     assert again["id"] != sender["id"]
+    assert again["vehicle"]["country"] == "PK"
 
 
 def test_warehouse_unload_then_load(client):
