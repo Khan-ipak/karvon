@@ -565,6 +565,39 @@ def export_visits_csv(
     return "\ufeff" + out.getvalue()
 
 
+STOCK_CSV_COLUMNS = [
+    "id",
+    "owner",
+    "description",
+    "quantity_kg",
+    "received_at",
+]
+
+
+def export_stock_csv(session: Session) -> str:
+    """One CSV row per lot still in the warehouse, for stocktaking in Excel.
+
+    The same lots as `GET /api/v1/stock`: anything with a positive quantity,
+    oldest lot first. Text columns go through `_csv_safe()`, and the text
+    starts with a UTF-8 BOM so Excel reads Cyrillic names instead of mojibake.
+    """
+    stmt = select(StockLot).where(StockLot.quantity_kg > 0).order_by(StockLot.id)
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(STOCK_CSV_COLUMNS)
+    for lot in session.scalars(stmt):
+        writer.writerow(
+            [
+                lot.id,
+                _csv_safe(lot.owner),
+                _csv_safe(lot.description),
+                f"{lot.quantity_kg:.2f}",
+                as_utc(lot.created_at).isoformat(),
+            ]
+        )
+    return "\ufeff" + out.getvalue()
+
+
 def dashboard_counts(session: Session) -> dict[str, int]:
     rows = session.execute(select(Visit.status, func.count()).group_by(Visit.status)).all()
     counts = {status.value: 0 for status in VisitStatus}

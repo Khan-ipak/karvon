@@ -4,6 +4,13 @@ All notable changes to Karvon. Dates are UTC.
 
 ## [Unreleased]
 
+### Added
+
+- **Warehouse stock as CSV** (#50). `GET /api/v1/stock.csv` and a "Download
+  CSV" link on the warehouse page export the current lots (id, owner,
+  description, quantity in kg, date received) with the same
+  formula-injection escaping as the visits export.
+
 ## [0.5.0] - 2026-11-30
 
 ### Added

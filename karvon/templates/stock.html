@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h2>{{ t("stock.title") }}</h2>
+<p><a href="/api/v1/stock.csv">{{ t("dash.download_csv") }}</a></p>
 {% if lots %}
 <table>
   <thead><tr><th>{{ t("stock.lot") }}</th><th>{{ t("stock.owner") }}</th><th>{{ t("stock.desc") }}</th>
