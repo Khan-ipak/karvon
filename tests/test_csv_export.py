@@ -1,4 +1,8 @@
-"""CSV export of visits (issue #8): header row, one data row, date filters."""
+"""CSV export of visits (issue #8) and warehouse stock (issue #50).
+
+Header row, data rows, date filters, formula-injection escaping and empty
+results.
+"""
 
 import csv
 import io
@@ -136,4 +140,94 @@ def test_dashboard_links_csv_export(demo_client):
     page = demo_client.get("/")
     assert page.status_code == 200
     assert "/api/v1/visits.csv" in page.text
+    assert "Download CSV" in page.text
+
+
+# --- warehouse stock ---------------------------------------------------------
+
+
+STOCK_HEADER = ["id", "owner", "description", "quantity_kg", "received_at"]
+
+
+def fetch_stock_csv(client):
+    r = client.get(f"{API}/stock.csv")
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("text/csv")
+    assert r.headers["content-disposition"] == 'attachment; filename="stock.csv"'
+    return list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
+
+
+def warehouse_unload(client, plate, owner, cargo=None):
+    """Unload a truck into the warehouse and return the new stock lot id."""
+    visit = gate_in(client, plate, "WO" + plate, cargo_description=cargo)
+    post(client, f"/visits/{visit['id']}/park")
+    op = post(
+        client,
+        f"/visits/{visit['id']}/operations",
+        {"type": "warehouse_unload", "weight_kg": "18000", "cargo_owner": owner},
+        status=201,
+    )
+    post(client, f"/operations/{op['id']}/start")
+    done = post(client, f"/operations/{op['id']}/complete")
+    return done["stock_lot_id"]
+
+
+def test_stock_csv_export_header_and_data_row(client):
+    lot_id = warehouse_unload(client, "01A123BC", "Termez Fruit Trade LLC", cargo="Dried fruit")
+
+    rows = fetch_stock_csv(client)
+    assert rows[0] == STOCK_HEADER
+    assert len(rows) == 2
+    assert int(rows[1][0]) == lot_id
+    assert rows[1][1] == "Termez Fruit Trade LLC"
+    assert rows[1][2] == "Dried fruit"
+    assert rows[1][3] == "18000.00"
+    assert rows[1][4]  # the date the lot was received
+
+
+def test_stock_csv_export_only_current_lots(client):
+    """A lot loaded back out to a truck drops to zero and leaves the export."""
+    lot_id = warehouse_unload(client, "01A123BC", "Fruit LLC")
+    outbound = gate_in(client, "30X1", "UZ2")
+    post(client, f"/visits/{outbound['id']}/park")
+    load = post(
+        client,
+        f"/visits/{outbound['id']}/operations",
+        {"type": "warehouse_load", "weight_kg": "18000", "stock_lot_id": lot_id},
+        status=201,
+    )
+    post(client, f"/operations/{load['id']}/start")
+    post(client, f"/operations/{load['id']}/complete")
+
+    assert fetch_stock_csv(client) == [STOCK_HEADER]
+
+
+def test_stock_csv_export_formula_injection_is_escaped(client):
+    warehouse_unload(client, "01A123BC", '=HYPERLINK("http://x","y")', cargo="@evil formula")
+
+    rows = fetch_stock_csv(client)
+    # a leading ' keeps the cell a literal string in a spreadsheet
+    assert rows[1][1] == '\'=HYPERLINK("http://x","y")'
+    assert rows[1][2] == "'@evil formula"
+
+
+def test_stock_csv_export_empty_warehouse(client):
+    assert fetch_stock_csv(client) == [STOCK_HEADER]
+
+
+def test_stock_csv_export_bom(demo_client):
+    r = demo_client.get(f"{API}/stock.csv")
+    assert r.status_code == 200, r.text
+    # a BOM + an explicit charset keep Excel from mangling Cyrillic names
+    assert r.content.startswith(b"\xef\xbb\xbf")
+    assert "charset=utf-8" in r.headers["content-type"]
+    rows = list(csv.reader(io.StringIO(r.content.decode("utf-8-sig"))))
+    assert rows[0] == STOCK_HEADER
+    assert len(rows) > 1  # the demo seed leaves completed unloads in stock
+
+
+def test_stock_page_links_csv_export(demo_client):
+    page = demo_client.get("/stock")
+    assert page.status_code == 200
+    assert "/api/v1/stock.csv" in page.text
     assert "Download CSV" in page.text

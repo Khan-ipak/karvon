@@ -310,6 +310,17 @@ def yard(db: DB) -> list[YardZone]:
     return list(db.scalars(select(YardZone).order_by(YardZone.code)))
 
 
+@router.get("/stock.csv", tags=["warehouse"])
+def export_stock(db: DB) -> Response:
+    """Download warehouse stock as CSV."""
+    text = services.export_stock_csv(db)
+    return Response(
+        content=text,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="stock.csv"'},
+    )
+
+
 @router.get("/stock", response_model=list[StockLotOut], tags=["warehouse"])
 def stock(db: DB) -> list[StockLot]:
     return list(db.scalars(select(StockLot).where(StockLot.quantity_kg > 0).order_by(StockLot.id)))
