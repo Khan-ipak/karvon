@@ -59,6 +59,13 @@ def _lang(request: Request) -> str:
     return lang if lang in languages() else "en"
 
 
+def _domain_message(request: Request, error: services.DomainError) -> str:
+    """Translate a business error if it has a fixed message."""
+    key = f"error.{error.code}"
+    message = translator(_lang(request))(key)
+    return error.message if message == key else message
+
+
 def render(request: Request, name: str, **context) -> HTMLResponse:
     settings = request.app.state.settings
     user = getattr(request.state, "user", None)
@@ -183,7 +190,7 @@ def gate_submit(
         visit = services.gate_in(db, data)
     except services.DomainError as e:
         db.rollback()
-        return back_to("/gate", e.message)
+        return back_to("/gate", _domain_message(request, e))
     return back_to(f"/visits/{visit.id}")
 
 
@@ -295,7 +302,7 @@ def yard_park(
         services.park(db, visit_id, slot_id)
     except services.DomainError as e:
         db.rollback()
-        return back_to(f"/yard?slot={slot_id}", e.message)
+        return back_to(f"/yard?slot={slot_id}", _domain_message(request, e))
     return back_to("/yard")
 
 
@@ -315,7 +322,7 @@ def reports_page(request: Request, user: CurrentUser, db: DB, start: str = "", e
     try:
         first, last = reports.period(_date(start), _date(end), reports.today(tz))
     except services.DomainError as e:
-        error = e.message
+        error = _domain_message(request, e)
         first, last = reports.period(None, None, reports.today(tz))
     return render(
         request, "reports.html", report=reports.build(db, first, last, tz), error=error or None
@@ -431,7 +438,8 @@ def visit_action(
                 )
     except (services.DomainError, ValueError) as e:
         db.rollback()
-        return back_to(url, getattr(e, "message", str(e)))
+        message = _domain_message(request, e) if isinstance(e, services.DomainError) else str(e)
+        return back_to(url, message)
     return back_to(url)
 
 
@@ -460,7 +468,9 @@ def read_scale(
     except services.DomainError as e:
         key = f"scale.{e.code.removeprefix('scale_')}"
         message = t(key)
-        return back_to(f"{url}?{urlencode(values)}", message if message != key else e.message)
+        return back_to(
+            f"{url}?{urlencode(values)}", message if message != key else _domain_message(request, e)
+        )
     values[field] = str(reading.weight_kg)
     return RedirectResponse(f"{url}?{urlencode(values)}#weigh", status_code=303)
 
@@ -477,7 +487,7 @@ def operation_action(request: Request, user: CurrentUser, operation_id: int, act
         handler(db, operation_id)
     except services.DomainError as e:
         db.rollback()
-        return back_to(url, e.message)
+        return back_to(url, _domain_message(request, e))
     return back_to(url)
 
 
@@ -565,7 +575,8 @@ def users_create(
         auth.create_user(db, username, password, Role(role), _opt(full_name))
     except (services.DomainError, ValueError) as e:
         db.rollback()
-        return back_to("/users", getattr(e, "message", str(e)))
+        message = _domain_message(request, e) if isinstance(e, services.DomainError) else str(e)
+        return back_to("/users", message)
     return back_to("/users")
 
 
@@ -595,7 +606,7 @@ def users_action(
                 return back_to("/users", f"Unknown action {action}")
     except services.DomainError as e:
         db.rollback()
-        return back_to("/users", e.message)
+        return back_to("/users", _domain_message(request, e))
     return back_to("/users")
 
 
