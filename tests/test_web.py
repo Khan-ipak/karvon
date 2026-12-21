@@ -109,3 +109,44 @@ def test_exit_pass(client):
 
     client.post(f"/api/v1/visits/{vid}/gate-out")
     assert client.get(f"/visits/{vid}/pass").status_code == 200
+
+
+@pytest.mark.parametrize(
+    ("lang", "message"),
+    [
+        ("en", "Plate number is required"),
+        ("ru", "Укажите госномер автомобиля."),
+        ("tr", "Plaka numarası zorunludur."),
+        ("uz", "Transport vositasining davlat raqamini kiriting."),
+    ],
+)
+def test_gate_domain_error_uses_selected_language(client, lang, message):
+    client.cookies.set("lang", lang)
+    response = client.post(
+        "/gate",
+        data={"plate_number": " ", "driver_name": "Test Driver", "driver_passport": "TEST1"},
+    )
+
+    assert response.status_code == 200
+    assert message in response.text
+    if lang != "en":
+        assert "Plate number is required" not in response.text
+
+
+def test_domain_error_without_translation_keeps_original_message(client):
+    response = client.get("/reports?lang=ru&start=not-a-date")
+
+    assert response.status_code == 200
+    assert "Not a date:" in response.text
+    assert "not-a-date" in response.text
+
+
+def test_domain_error_translation_does_not_change_api(client):
+    client.cookies.set("lang", "ru")
+    response = client.post(
+        "/api/v1/visits",
+        json={"plate_number": " ", "driver_name": "Test Driver", "driver_passport": "TEST1"},
+    )
+
+    assert response.status_code == 409
+    assert response.json() == {"code": "invalid_plate", "message": "Plate number is required"}
