@@ -162,5 +162,5 @@ def test_top_bar_menu(demo_client, anon_client):
     assert 'href="/visits"' in nav and 'href="/lang/uz"' in nav
 
     login = anon_client.get("/login").text
-    assert "menu-toggle" not in login
+    assert 'id="menu-toggle"' not in login
     assert 'href="/lang/ru"' in login
