@@ -1,6 +1,7 @@
 {
   "_name": "English",
   "nav.dashboard": "Dashboard",
+  "nav.menu": "Menu",
   "nav.visits": "Visit history",
   "visits.exited_at": "Exited at",
   "visits.empty": "No visits found",

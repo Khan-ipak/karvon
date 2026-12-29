@@ -11,6 +11,12 @@ All notable changes to Karvon. Dates are UTC.
   description, quantity in kg, date received) with the same
   formula-injection escaping as the visits export.
 
+### Fixed
+
+- The top bar fits on narrow screens. Links wrap on tablets and fold behind a
+  **Menu** button on phones (no JavaScript). Before, pages scrolled sideways
+  below about 900 px.
+
 ## [0.5.0] - 2026-11-30
 
 ### Added

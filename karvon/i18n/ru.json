@@ -1,6 +1,7 @@
 {
   "_name": "Русский",
   "nav.dashboard": "Сводка",
+  "nav.menu": "Меню",
   "nav.visits": "История визитов",
   "visits.exited_at": "Время выезда",
   "visits.empty": "Визиты не найдены",

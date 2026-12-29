@@ -1,6 +1,7 @@
 {
   "_name": "Türkçe",
   "nav.dashboard": "Genel bakış",
+  "nav.menu": "Menü",
   "nav.visits": "Ziyaret geçmişi",
   "visits.exited_at": "Çıkış zamanı",
   "visits.empty": "Ziyaret bulunamadı",

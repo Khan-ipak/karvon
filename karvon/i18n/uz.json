@@ -1,6 +1,7 @@
 {
   "_name": "Oʻzbekcha",
   "nav.dashboard": "Umumiy",
+  "nav.menu": "Menyu",
   "nav.visits": "Tashriflar tarixi",
   "visits.exited_at": "Chiqish vaqti",
   "visits.empty": "Tashriflar topilmadi",

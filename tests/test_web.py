@@ -152,3 +152,15 @@ def test_domain_error_translation_does_not_change_api(client):
 
     assert response.status_code == 409
     assert response.json() == {"code": "invalid_plate", "message": "Plate number is required"}
+
+
+def test_top_bar_menu(demo_client, anon_client):
+    """Phones get a "Menu" toggle for the links; the login page keeps its language links."""
+    page = demo_client.get("/?lang=ru").text
+    assert 'id="menu-toggle"' in page and "☰ Меню" in page
+    nav = page.split("<nav", 1)[1].split("</nav>", 1)[0]
+    assert 'href="/visits"' in nav and 'href="/lang/uz"' in nav
+
+    login = anon_client.get("/login").text
+    assert "menu-toggle" not in login
+    assert 'href="/lang/ru"' in login

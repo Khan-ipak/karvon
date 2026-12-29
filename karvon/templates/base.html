@@ -7,7 +7,33 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css">
   <style>
     :root { --pico-font-size: 95%; }
-    nav.top { border-bottom: 1px solid var(--pico-muted-border-color); margin-bottom: 1.5rem; }
+    /* Top bar: brand on the left, links on the right. The links wrap on narrow
+       screens and fold behind a "Menu" button on phones (a checkbox, no JavaScript). */
+    header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+                 gap: .5rem 1.5rem; padding-block: .75rem; margin-bottom: 1.5rem;
+                 border-bottom: 1px solid var(--pico-muted-border-color); }
+    header.top .bar { display: flex; align-items: center; gap: .75rem; }
+    header.top a { text-decoration: none; }
+    header.top nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+                     gap: .25rem 1.25rem; }
+    header.top nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem;
+                        margin: 0; padding: 0; }
+    header.top nav li { list-style: none; margin: 0; padding: 0; }
+    header.top .menu-toggle, header.top .menu-button { display: none; }
+    @media (max-width: 767px) {
+      header.top.has-menu .bar { flex: 1; min-width: 0; }
+      header.top.has-menu .menu-button { display: inline-block; margin: 0 0 0 auto; padding: .3rem .8rem;
+                                border: 1px solid var(--pico-muted-border-color); border-radius: .5rem;
+                                cursor: pointer; white-space: nowrap; }
+      header.top.has-menu .menu-toggle { display: block; position: absolute; opacity: 0; width: 1px; height: 1px;
+                                margin: 0; pointer-events: none; }
+      header.top.has-menu .menu-toggle:focus-visible + .menu-button { outline: 2px solid var(--pico-primary); }
+      header.top.has-menu nav { display: none; width: 100%; flex-direction: column; align-items: stretch; }
+      header.top.has-menu .menu-toggle:checked ~ nav { display: flex; }
+      header.top.has-menu nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+      header.top.has-menu nav ul.links a { display: block; padding: .55rem 0; }
+      header.top.has-menu nav ul.tools { flex-direction: row; flex-wrap: wrap; gap: .5rem 1rem; padding-block: .5rem; }
+    }
     .brand { font-weight: 700; }
     .badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .8rem;
              background: var(--pico-secondary-background); color: var(--pico-secondary-inverse); }
@@ -35,7 +61,7 @@
     .actions form { margin: 0; }
     .actions button { margin: 0; padding: .3rem .8rem; font-size: .85rem; }
     .error { border-left: 4px solid #dc2626; padding: .75rem 1rem; background: rgba(220,38,38,.08); }
-    .lang a { margin-left: .5rem; }
+    .lang a { margin-right: .5rem; }
     .lang a.current { font-weight: 700; text-decoration: underline; }
     table { font-size: .9rem; }
     form.logout { display: flex; gap: .5rem; align-items: center; margin: 0; }
@@ -46,37 +72,45 @@
   </style>
 </head>
 <body>
-  <nav class="container top">
-    <ul>
-      <li><a href="/" class="brand">Karvon</a></li>
-      <li><small>{{ terminal_name }}</small></li>
-    </ul>
-    <ul>
+  <header class="container top{% if user %} has-menu{% endif %}">
+    <div class="bar">
+      <a href="/" class="brand">Karvon</a>
+      <small>{{ terminal_name }}</small>
+    </div>
+    {% if user %}
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-button">☰ {{ t("nav.menu") }}</label>
+    {% endif %}
+    <nav aria-label="{{ t('nav.menu') }}">
       {% if user %}
-      <li><a href="/">{{ t("nav.dashboard") }}</a></li>
-      <li><a href="/visits">{{ t("nav.visits") }}</a></li>
-      {% if can("gate") %}<li><a href="/gate">{{ t("nav.gate_in") }}</a></li>{% endif %}
-      <li><a href="/yard">{{ t("nav.yard") }}</a></li>
-      <li><a href="/stock">{{ t("nav.stock") }}</a></li>
-      {% if can("reports") %}<li><a href="/reports">{{ t("nav.reports") }}</a></li>{% endif %}
-      {% if can("manage_users") %}<li><a href="/users">{{ t("nav.users") }}</a></li>{% endif %}
-      <li><a href="/docs">API</a></li>
+      <ul class="links">
+        <li><a href="/">{{ t("nav.dashboard") }}</a></li>
+        <li><a href="/visits">{{ t("nav.visits") }}</a></li>
+        {% if can("gate") %}<li><a href="/gate">{{ t("nav.gate_in") }}</a></li>{% endif %}
+        <li><a href="/yard">{{ t("nav.yard") }}</a></li>
+        <li><a href="/stock">{{ t("nav.stock") }}</a></li>
+        {% if can("reports") %}<li><a href="/reports">{{ t("nav.reports") }}</a></li>{% endif %}
+        {% if can("manage_users") %}<li><a href="/users">{{ t("nav.users") }}</a></li>{% endif %}
+        <li><a href="/docs">API</a></li>
+      </ul>
       {% endif %}
-      <li class="lang">
-        {% for code, name in languages.items() %}
-          <a href="/lang/{{ code }}" class="{{ 'current' if code == lang }}" title="{{ name }}">{{ code|upper }}</a>
-        {% endfor %}
-      </li>
-      {% if user %}
-      <li>
-        <form method="post" action="/logout" class="logout">
-          <small title="{{ t('role.' ~ user.role.value) }}">{{ user.full_name }} · {{ t("role." ~ user.role.value) }}</small>
-          <button type="submit" class="secondary outline">{{ t("auth.logout") }}</button>
-        </form>
-      </li>
-      {% endif %}
-    </ul>
-  </nav>
+      <ul class="tools">
+        <li class="lang">
+          {% for code, name in languages.items() %}
+            <a href="/lang/{{ code }}" class="{{ 'current' if code == lang }}" title="{{ name }}">{{ code|upper }}</a>
+          {% endfor %}
+        </li>
+        {% if user %}
+        <li>
+          <form method="post" action="/logout" class="logout">
+            <small title="{{ t('role.' ~ user.role.value) }}">{{ user.full_name }} · {{ t("role." ~ user.role.value) }}</small>
+            <button type="submit" class="secondary outline">{{ t("auth.logout") }}</button>
+          </form>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+  </header>
   <main class="container">
     {% if public_demo %}<p class="demo-note" role="note">{{ t("demo.banner") }}</p>{% endif %}
     {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
