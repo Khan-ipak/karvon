@@ -19,7 +19,7 @@ Built for dry ports, border truck terminals, TIR parks and cross-dock warehouses
 Uzbekistan–Afghanistan crossing, where trucks from Afghanistan and Pakistan are
 parked, transloaded, weighed, cleared and released every day.
 
-> **Status: alpha (v0.5).** The core visit flow works end to end, with users, roles, reports, PDF documents and a weighbridge connection. Feedback and
+> **Status: alpha (v0.6).** The core visit flow works end to end, with users, roles, reports, PDF documents and a weighbridge connection. Feedback and
 > contributors are very welcome. See the [roadmap](#roadmap).
 
 ![Karvon dashboard: trucks on site, their status, yard slot and amount due](docs/img/dashboard.png)
@@ -55,13 +55,16 @@ self-hosted system that models how a truck terminal really works:
 - **Yard.** Zones and slots, automatic or manual slot assignment, a live yard board.
 - **Operations.** Direct transfer (truck to truck), warehouse unloading and warehouse loading.
 - **Warehouse.** Stock lots per cargo owner, created by unloads and consumed by loads.
+  Download the stock as CSV for stocktaking.
 - **Customs flag.** Customs can be cleared before *or* after the physical work.
 - **Weighbridge.** Gross, tare and net weigh tickets, read straight from the scale
   indicator over RS-232 or TCP.
 - **Billing.** Configurable tariffs for parking per day, per tonne and per service.
   A truck can't leave until everything is done, cleared and paid.
+- **History.** Find any past visit by plate number, and download visits as CSV.
 - **Documents.** A filled CMR consignment note and an invoice as PDF, ready to print.
 - **Multilingual.** English, Russian, Uzbek and Turkish are included. Add a language with one JSON file.
+- **Works on a phone or tablet** at the gate or in the yard.
 - **REST API** with OpenAPI docs at `/docs`, so you can connect cameras, scales or your ERP.
 
 ## Quick start

@@ -4,18 +4,30 @@ All notable changes to Karvon. Dates are UTC.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-29
+
 ### Added
 
-- **Warehouse stock as CSV** (#50). `GET /api/v1/stock.csv` and a "Download
-  CSV" link on the warehouse page export the current lots (id, owner,
-  description, quantity in kg, date received) with the same
+- **Visit history** (#51, #55), by @GodBoii. A "Visit history" page lists every
+  visit, newest first, 50 per page, with search by plate number. Before, a truck
+  that had left could only be found by its visit number.
+- **Warehouse stock as CSV** (#50, #53), by @mir-ashiq. `GET /api/v1/stock.csv`
+  and a "Download CSV" link on the warehouse page export the current lots (id,
+  owner, description, quantity in kg, date received) with the same
   formula-injection escaping as the visits export.
+- **Error messages in the user's language** (#48, #54), by @GodBoii. Nine common
+  business-rule errors in the web UI are translated into all four languages.
+  The API still answers in English.
 
 ### Fixed
 
 - The top bar fits on narrow screens. Links wrap on tablets and fold behind a
   **Menu** button on phones (no JavaScript). Before, pages scrolled sideways
-  below about 900 px.
+  below about 900 px (#56).
+
+### Upgrading
+
+No database changes and no API changes; existing endpoints behave as before.
 
 ## [0.5.0] - 2026-11-30
 
@@ -125,7 +137,8 @@ First public release: gate in/out, yard, direct transfer and warehouse
 operations, stock, customs flag, weighbridge, tariffs and billing, EN/RU/UZ UI,
 REST API.
 
-[Unreleased]: https://github.com/Khan-ipak/karvon/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/Khan-ipak/karvon/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/Khan-ipak/karvon/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Khan-ipak/karvon/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Khan-ipak/karvon/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/Khan-ipak/karvon/compare/v0.2.1...v0.3.0
