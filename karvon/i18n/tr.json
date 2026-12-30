@@ -115,6 +115,7 @@
   "dash.search_button": "Ara",
   "dash.no_match": "Sahada aramaya uyan araç yok",
   "dash.show_all": "Tümünü göster",
+  "dash.filtered_by": "Duruma göre filtre",
   "pass.title": "Çıkış belgesi",
   "pass.print": "Yazdır",
   "pass.back": "Araç kaydına dön",

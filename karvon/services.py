@@ -493,14 +493,17 @@ def list_visits(
     session: Session,
     *,
     on_site_only: bool = False,
+    status: VisitStatus | None = None,
     plate: str | None = None,
     limit: int | None = None,
     offset: int = 0,
 ) -> list[Visit]:
-    """Newest first. `plate` matches any part of the plate number, ignoring case."""
+    """Newest first. `status` limits the results; `plate` matches part of the plate."""
     stmt = select(Visit).order_by(Visit.id.desc())
     if on_site_only:
         stmt = stmt.where(Visit.status != VisitStatus.exited)
+    if status is not None:
+        stmt = stmt.where(Visit.status == status)
     plate = (plate or "").strip().upper()
     if plate:
         # plates are stored upper-case; autoescape keeps % and _ literal

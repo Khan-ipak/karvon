@@ -115,6 +115,7 @@
   "dash.search_button": "Найти",
   "dash.no_match": "На терминале нет машин по запросу",
   "dash.show_all": "Показать все",
+  "dash.filtered_by": "Фильтр по статусу",
   "pass.title": "Пропуск на выезд",
   "pass.print": "Печать",
   "pass.back": "К визиту",

@@ -115,6 +115,7 @@
   "dash.search_button": "Search",
   "dash.no_match": "No vehicles on site match",
   "dash.show_all": "Show all",
+  "dash.filtered_by": "Filtered by",
   "pass.title": "Exit pass",
   "pass.print": "Print",
   "pass.back": "Back to visit",

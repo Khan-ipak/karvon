@@ -136,13 +136,18 @@ def _opt(value: str | None) -> str | None:
 
 
 @pages.get("/", response_class=HTMLResponse)
-def dashboard(request: Request, db: DB, q: str = ""):
+def dashboard(request: Request, db: DB, q: str = "", status: str = ""):
+    try:
+        visit_status = VisitStatus(status) if status else None
+    except ValueError:
+        visit_status = None
     return render(
         request,
         "dashboard.html",
         counts=services.dashboard_counts(db),
-        visits=services.list_visits(db, on_site_only=True, plate=q),
+        visits=services.list_visits(db, on_site_only=True, status=visit_status, plate=q),
         q=q.strip(),
+        status=visit_status.value if visit_status else "",
     )
 
 

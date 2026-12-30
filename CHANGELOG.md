@@ -4,6 +4,12 @@ All notable changes to Karvon. Dates are UTC.
 
 ## [Unreleased]
 
+### Added
+
+- **Dashboard status filter** (#49). Each status counter links to the on-site list
+  for that status, combining with plate search; an unknown status shows all on-site
+  vehicles.
+
 ## [0.7.0] - 2026-12-30
 
 ### Added

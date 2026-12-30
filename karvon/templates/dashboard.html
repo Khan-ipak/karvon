@@ -4,13 +4,17 @@
 
 <section class="stats">
   {% for key in ["registered", "parked", "in_operation", "awaiting_payment", "cleared"] %}
-  <article><strong>{{ counts[key] }}</strong><span class="badge {{ key }}">{{ t("status." ~ key) }}</span></article>
+  <article><a href="/?status={{ key }}"><strong>{{ counts[key] }}</strong><span class="badge {{ key }}">{{ t("status." ~ key) }}</span></a></article>
   {% endfor %}
   <article><strong>{{ counts["free_slots"] }}</strong>{{ t("dash.free_slots") }}</article>
 </section>
 
 <h3>{{ t("dash.on_site") }}</h3>
+{% if status %}
+<p>{{ t("dash.filtered_by") }} <span class="badge {{ status }}">{{ t("status." ~ status) }}</span> · <a href="/">{{ t("dash.show_all") }}</a></p>
+{% endif %}
 <form method="get" action="/" role="search">
+  {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
   <input type="search" name="q" value="{{ q }}" placeholder="{{ t('dash.search') }}"
          aria-label="{{ t('dash.search') }}" autocomplete="off">
   <button type="submit">{{ t("dash.search_button") }}</button>

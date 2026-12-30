@@ -90,6 +90,31 @@ def test_dashboard_search(demo_client):
     assert "No vehicles on site match" in page
 
 
+def test_dashboard_status_filter(demo_client):
+    page = demo_client.get("/?status=parked&lang=en").text
+    assert "Filtered by" in page
+    assert "Show all" in page
+    assert 'href="/?status=parked"' in page
+    assert 'name="status" value="parked"' in page
+    assert "LHR-8830" in page and "30B456CD" in page
+    assert "01A777AA" not in page and "KBL-4521" not in page
+
+
+def test_dashboard_status_filter_with_search(demo_client):
+    page = demo_client.get("/?status=parked&q=LHR&lang=en").text
+    assert "Filtered by" in page
+    assert "LHR-8830" in page
+    assert "30B456CD" not in page
+    assert 'name="status" value="parked"' in page
+
+
+def test_dashboard_unknown_status_shows_all_on_site(demo_client):
+    page = demo_client.get("/?status=not-a-status&lang=en").text
+    assert "Filtered by" not in page
+    for plate in ("01A777AA", "KBL-4521", "LHR-8830", "30B456CD"):
+        assert plate in page
+
+
 def test_stock_summary_by_owner(client):
     from decimal import Decimal
 
