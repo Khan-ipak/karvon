@@ -314,7 +314,10 @@ def main(argv: list[str] | None = None) -> None:
                     if chat:
                         seen[chat["id"]] = chat.get("title") or chat.get("username") or ""
             if not seen:
-                print("No chats yet: add the bot to a group, write a message there, try again.")
+                print(
+                    "No chats yet. Add the bot to a group and send /start@<bot username> there:\n"
+                    "in groups a bot only sees commands, not ordinary messages. Then try again."
+                )
             for chat_id, title in seen.items():
                 print(f"{chat_id}\t{title}")
         else:

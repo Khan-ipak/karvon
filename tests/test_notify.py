@@ -37,6 +37,7 @@ class FakeTelegram:
         self.sent: list[dict] = []
         self.paths: list[str] = []
         self.fail = False
+        self.no_updates = False
         fake = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -45,6 +46,9 @@ class FakeTelegram:
                 fake.paths.append(self.path)
                 if fake.fail:
                     self._reply(400, {"ok": False, "description": "Bad Request: chat not found"})
+                    return
+                if self.path.endswith("/getUpdates") and fake.no_updates:
+                    self._reply(200, {"ok": True, "result": []})
                     return
                 if self.path.endswith("/getUpdates"):
                     chat = {"id": -1001234, "title": "Customs desk", "type": "supergroup"}
@@ -286,3 +290,11 @@ def test_cli(monkeypatch, telegram, capsys):
     monkeypatch.delenv("KARVON_TELEGRAM_TOKEN")
     with pytest.raises(SystemExit, match="BotFather"):
         notify.main(["test"])
+
+
+def test_cli_explains_how_a_group_is_seen(monkeypatch, telegram, capsys):
+    telegram.no_updates = True
+    monkeypatch.setenv("KARVON_TELEGRAM_TOKEN", TOKEN)
+    monkeypatch.setenv("KARVON_TELEGRAM_API", telegram.url)
+    notify.main(["chats"])
+    assert "/start@<bot username>" in capsys.readouterr().out

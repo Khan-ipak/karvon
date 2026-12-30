@@ -13,7 +13,8 @@ All notable changes to Karvon. Dates are UTC.
   payment due, paid. Messages are sent after the action is saved, from a
   background thread, so Telegram being slow or down never affects the terminal.
   `python -m karvon.notify chats` lists chat ids, `python -m karvon.notify test`
-  sends a test message. In English, Russian, Uzbek or Turkish
+  sends a test message (send `/start@your_bot` in a group first, so the bot sees it).
+  In English, Russian, Uzbek or Turkish
   (`KARVON_TELEGRAM_LANGUAGE`); `KARVON_BASE_URL` adds a link to the visit.
 
 ## [0.6.0] - 2026-12-29

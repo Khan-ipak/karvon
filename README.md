@@ -199,7 +199,8 @@ Karvon can tell each team in its own Telegram chat when a truck needs it:
 | A truck leaves                         | only the `all` chat                          |
 
 1. Create a bot with [@BotFather](https://t.me/BotFather) and add it to your team's groups.
-2. Write something in each group, then list their ids:
+2. In each group send `/start@your_bot` (in groups a bot only sees commands, so a
+   plain "hello" is not enough), then list their ids:
    ```bash
    KARVON_TELEGRAM_TOKEN='123456:ABC...' python -m karvon.notify chats
    ```
