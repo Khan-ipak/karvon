@@ -4,10 +4,12 @@ All notable changes to Karvon. Dates are UTC.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-30
+
 ### Added
 
-- **Stock by owner.** The warehouse page sums the kilograms still in stock
-  per cargo owner, with a grand total, above the lot table.
+- **Stock by owner** (#21, #59), by @FGCGDroid. The warehouse page sums the
+  kilograms still in stock per cargo owner, with a grand total, above the lot table.
 - **Telegram notifications.** With `KARVON_TELEGRAM_TOKEN` and
   `KARVON_TELEGRAM_CHATS` (`role:chat_id` pairs), Karvon tells customs, the yard,
   the warehouse, the accountant and the gate operator in their own chats when a
@@ -18,6 +20,11 @@ All notable changes to Karvon. Dates are UTC.
   sends a test message (send `/start@your_bot` in a group first, so the bot sees it).
   In English, Russian, Uzbek or Turkish
   (`KARVON_TELEGRAM_LANGUAGE`); `KARVON_BASE_URL` adds a link to the visit.
+  Tried end to end with a real bot and group (#58, #60).
+
+### Upgrading
+
+No database or API changes. Telegram is off until `KARVON_TELEGRAM_TOKEN` is set.
 
 ## [0.6.0] - 2026-12-29
 
@@ -152,7 +159,8 @@ First public release: gate in/out, yard, direct transfer and warehouse
 operations, stock, customs flag, weighbridge, tariffs and billing, EN/RU/UZ UI,
 REST API.
 
-[Unreleased]: https://github.com/Khan-ipak/karvon/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/Khan-ipak/karvon/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/Khan-ipak/karvon/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/Khan-ipak/karvon/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/Khan-ipak/karvon/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/Khan-ipak/karvon/compare/v0.3.0...v0.4.0

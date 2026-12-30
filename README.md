@@ -54,7 +54,8 @@ self-hosted system that models how a truck terminal really works:
 - **Gate in / gate out.** Vehicle, driver, TIR carnet and CMR are registered at the gate.
 - **Yard.** Zones and slots, automatic or manual slot assignment, a live yard board.
 - **Operations.** Direct transfer (truck to truck), warehouse unloading and warehouse loading.
-- **Warehouse.** Stock lots per cargo owner, created by unloads and consumed by loads.
+- **Warehouse.** Stock lots per cargo owner, created by unloads and consumed by loads,
+  with totals per owner and a CSV export.
   Download the stock as CSV for stocktaking.
 - **Customs flag.** Customs can be cleared before *or* after the physical work.
 - **Weighbridge.** Gross, tare and net weigh tickets, read straight from the scale
