@@ -35,6 +35,9 @@ def make_sessionmaker(engine: Engine) -> sessionmaker[Session]:
 def get_session(request: Request) -> Iterator[Session]:
     """FastAPI dependency: one session per request, committed on success."""
     session: Session = request.app.state.sessionmaker()
+    # Telegram messages go out only for work done through the web UI and the API,
+    # never for demo data or command-line tools.
+    session.info["notifier"] = getattr(request.app.state, "notifier", None)
     try:
         yield session
         session.commit()

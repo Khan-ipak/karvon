@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, RedirectResponse
 from sqlalchemy import select
 
-from karvon import __version__, auth
+from karvon import __version__, auth, notify
 from karvon.api import router as api_router
 from karvon.config import Settings
 from karvon.db import make_engine, make_sessionmaker
@@ -44,8 +44,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         raise SystemExit(
             f"KARVON_TIMEZONE={settings.timezone!r} is not a time zone, e.g. Asia/Tashkent"
         ) from exc
+    try:
+        notifier = notify.from_settings(settings)
+    except notify.ConfigError as exc:
+        raise SystemExit(str(exc)) from exc
     engine = make_engine(settings.database_url)
     session_factory = make_sessionmaker(engine)
+    notify.install(session_factory)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -54,6 +59,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             seed(session, demo=settings.seed_demo)
             bootstrap_admin(session, settings)
         yield
+        if notifier is not None:
+            notifier.sender.flush()
+            notifier.sender.close()
         engine.dispose()
 
     app = FastAPI(
@@ -64,6 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.sessionmaker = session_factory
+    app.state.notifier = notifier
 
     @app.exception_handler(DomainError)
     async def domain_error(request: Request, exc: DomainError) -> JSONResponse:

@@ -16,6 +16,7 @@ from decimal import ROUND_HALF_UP, Decimal
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
+from karvon import notify
 from karvon.models import (
     AuditEvent,
     Charge,
@@ -64,9 +65,17 @@ def get[T](session: Session, model: type[T], ident: object) -> T:
 
 
 def audit(
-    session: Session, action: str, visit: Visit | None = None, details: str | None = None
+    session: Session,
+    action: str,
+    visit: Visit | None = None,
+    details: str | None = None,
+    op: Operation | None = None,
 ) -> None:
-    """Record who did what. The web/API layer puts the logged-in user in `session.info`."""
+    """Record who did what, and queue a Telegram message for it (see karvon/notify.py).
+
+    The web/API layer puts the logged-in user in `session.info`.
+    """
+    notify.queue_event(session, action, visit, op)
     actor = session.info.get("actor")
     session.add(
         AuditEvent(
@@ -347,7 +356,7 @@ def plan_operation(session: Session, visit_id: int, data: OperationData) -> Oper
         raise DomainError("owner_required", "Warehouse unload needs a cargo owner")
 
     session.flush()
-    audit(session, "plan_operation", visit, _op_details(op))
+    audit(session, "plan_operation", visit, _op_details(op), op=op)
     return op
 
 
@@ -390,7 +399,7 @@ def complete_operation(session: Session, operation_id: int) -> Operation:
 
     if not any(o.status == OperationStatus.in_progress for o in op.visit.operations):
         op.visit.status = VisitStatus.parked
-    audit(session, "complete_operation", op.visit, _op_details(op))
+    audit(session, "complete_operation", op.visit, _op_details(op), op=op)
     session.flush()
     return op
 
@@ -416,7 +425,9 @@ def set_customs_cleared(session: Session, operation_id: int, cleared: bool = Tru
     if op.status == OperationStatus.cancelled:
         raise DomainError("bad_status", "Operation is cancelled")
     op.customs_cleared = cleared
-    audit(session, "customs" if cleared else "customs_revoked", op.visit, _op_details(op))
+    audit(
+        session, "customs" if cleared else "customs_revoked", op.visit, _op_details(op), op=op
+    )
     session.flush()
     return op
 

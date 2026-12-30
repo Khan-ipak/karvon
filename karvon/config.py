@@ -42,6 +42,20 @@ class Settings:
     scale_timeout: float = field(
         default_factory=lambda: float(os.environ.get("KARVON_SCALE_TIMEOUT", "5"))
     )
+    # Telegram notifications, see karvon/notify.py. No token: no messages.
+    telegram_token: str | None = field(
+        default_factory=lambda: os.environ.get("KARVON_TELEGRAM_TOKEN") or None, repr=False
+    )
+    telegram_chats: str = field(default_factory=lambda: os.environ.get("KARVON_TELEGRAM_CHATS", ""))
+    # Language of the messages; the default language if empty.
+    telegram_language: str = field(
+        default_factory=lambda: os.environ.get("KARVON_TELEGRAM_LANGUAGE", "")
+    )
+    telegram_api: str = field(
+        default_factory=lambda: os.environ.get("KARVON_TELEGRAM_API", "https://api.telegram.org")
+    )
+    # Public address of this Karvon, e.g. https://karvon.example.uz, for links in messages.
+    base_url: str = field(default_factory=lambda: os.environ.get("KARVON_BASE_URL", ""))
     # Public demo: shows a banner and blocks changes to users and passwords.
     public_demo: bool = field(
         default_factory=lambda: _bool(os.environ.get("KARVON_PUBLIC_DEMO"), False)

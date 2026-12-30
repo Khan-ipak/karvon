@@ -211,5 +211,15 @@
   "yard.nothing_to_park": "Bekleyen veya park edilmiş araç yok.",
   "demo.banner": "Bu demo herkese açıktır. Herkes oturum açabilir ve veriler düzenli olarak sıfırlanır. Lütfen gerçek kişisel bilgilerinizi girmeyin.",
   "demo.users_locked": "Herkese açık demoda kullanıcılar ve parolalar değiştirilemez.",
-  "reports.timezone": "saat dilimi"
+  "reports.timezone": "saat dilimi",
+  "tg.gate_in": "🚛 {plate} terminale giriş yaptı.\nSürücü: {driver}\nYük: {cargo}",
+  "tg.plan_operation": "📋 {plate}: “{operation}” planlandı, {weight} kg.",
+  "tg.needs_customs": "Gümrük işlemi gerekiyor.",
+  "tg.customs": "✅ {plate}: “{operation}” için gümrük işlemleri tamamlandı.",
+  "tg.complete_operation": "🏁 {plate}: “{operation}” tamamlandı, {weight} kg.",
+  "tg.request_exit": "💰 {plate} ödeme bekliyor: {amount}.",
+  "tg.exit_cleared": "🟢 {plate}: ödenecek tutar yok, çıkış yapabilir.",
+  "tg.pay": "🟢 {plate} ödemeyi yaptı, çıkış yapabilir.",
+  "tg.gate_out": "👋 {plate} terminalden çıktı.",
+  "tg.test": "Karvon deneme mesajı: bu sohbete bildirimler gelecek"
 }

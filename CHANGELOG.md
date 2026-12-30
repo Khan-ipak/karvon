@@ -4,6 +4,18 @@ All notable changes to Karvon. Dates are UTC.
 
 ## [Unreleased]
 
+### Added
+
+- **Telegram notifications.** With `KARVON_TELEGRAM_TOKEN` and
+  `KARVON_TELEGRAM_CHATS` (`role:chat_id` pairs), Karvon tells customs, the yard,
+  the warehouse, the accountant and the gate operator in their own chats when a
+  truck needs them: arrival, operation planned, customs cleared, operation done,
+  payment due, paid. Messages are sent after the action is saved, from a
+  background thread, so Telegram being slow or down never affects the terminal.
+  `python -m karvon.notify chats` lists chat ids, `python -m karvon.notify test`
+  sends a test message. In English, Russian, Uzbek or Turkish
+  (`KARVON_TELEGRAM_LANGUAGE`); `KARVON_BASE_URL` adds a link to the visit.
+
 ## [0.6.0] - 2026-12-29
 
 ### Added

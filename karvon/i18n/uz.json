@@ -211,5 +211,15 @@
   "yard.nothing_to_park": "Joy kutayotgan yoki turgan mashina yoʻq.",
   "demo.banner": "Ochiq demo. Har kim kira oladi, maʼlumotlar muntazam tozalanadi. Iltimos, haqiqiy shaxsiy maʼlumotlarni kiritmang.",
   "demo.users_locked": "Ochiq demoda foydalanuvchilar va parollarni oʻzgartirib boʻlmaydi.",
-  "reports.timezone": "vaqt mintaqasi"
+  "reports.timezone": "vaqt mintaqasi",
+  "tg.gate_in": "🚛 {plate} terminalga kirdi.\nHaydovchi: {driver}\nYuk: {cargo}",
+  "tg.plan_operation": "📋 {plate}: «{operation}» rejalashtirildi, {weight} kg.",
+  "tg.needs_customs": "Bojxona rasmiylashtiruvi kerak.",
+  "tg.customs": "✅ {plate}: bojxona «{operation}»ni rasmiylashtirdi.",
+  "tg.complete_operation": "🏁 {plate}: «{operation}» tugadi, {weight} kg.",
+  "tg.request_exit": "💰 {plate} toʻlovni kutmoqda: {amount}.",
+  "tg.exit_cleared": "🟢 {plate}: toʻlov yoʻq, chiqarish mumkin.",
+  "tg.pay": "🟢 {plate} toʻladi, chiqarish mumkin.",
+  "tg.gate_out": "👋 {plate} terminaldan chiqdi.",
+  "tg.test": "Karvon sinovi: bu chatga bildirishnomalar keladi"
 }

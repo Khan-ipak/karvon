@@ -211,5 +211,15 @@
   "yard.nothing_to_park": "Нет машин, которые ждут место или стоят на стоянке.",
   "demo.banner": "Публичное демо. Войти может любой, данные регулярно сбрасываются. Пожалуйста, не вводите реальные персональные данные.",
   "demo.users_locked": "В публичном демо нельзя менять пользователей и пароли.",
-  "reports.timezone": "часовой пояс"
+  "reports.timezone": "часовой пояс",
+  "tg.gate_in": "🚛 {plate} заехала на терминал.\nВодитель: {driver}\nГруз: {cargo}",
+  "tg.plan_operation": "📋 {plate}: запланирована операция «{operation}», {weight} кг.",
+  "tg.needs_customs": "Нужно таможенное оформление.",
+  "tg.customs": "✅ {plate}: таможня оформила операцию «{operation}».",
+  "tg.complete_operation": "🏁 {plate}: операция «{operation}» завершена, {weight} кг.",
+  "tg.request_exit": "💰 {plate} ждёт оплаты: {amount}.",
+  "tg.exit_cleared": "🟢 {plate}: платить нечего, можно выпускать.",
+  "tg.pay": "🟢 {plate} оплатила, можно выпускать.",
+  "tg.gate_out": "👋 {plate} выехала с терминала.",
+  "tg.test": "Проверка Karvon: в этот чат будут приходить уведомления"
 }

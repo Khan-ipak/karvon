@@ -64,6 +64,8 @@ self-hosted system that models how a truck terminal really works:
 - **History.** Find any past visit by plate number, and download visits as CSV.
 - **Documents.** A filled CMR consignment note and an invoice as PDF, ready to print.
 - **Multilingual.** English, Russian, Uzbek and Turkish are included. Add a language with one JSON file.
+- **Telegram notifications.** Customs, the warehouse, the cashier and the gate each
+  hear in their own chat when a truck needs them.
 - **Works on a phone or tablet** at the gate or in the yard.
 - **REST API** with OpenAPI docs at `/docs`, so you can connect cameras, scales or your ERP.
 
@@ -182,6 +184,35 @@ python -m karvon.scale tcp://10.0.0.5:4001 --raw
 The API has the same reading: `GET /api/v1/scale`. If your indicator's format is
 not understood, please [post a sample of its output](https://github.com/Khan-ipak/karvon/issues/11).
 
+## Telegram notifications
+
+Karvon can tell each team in its own Telegram chat when a truck needs it:
+
+| When                                   | Who hears                                    |
+|----------------------------------------|----------------------------------------------|
+| A truck arrives at the gate            | customs, yard                                |
+| An operation is planned                | warehouse, and customs if it needs clearance |
+| Customs clears an operation            | warehouse, gate operator                     |
+| An operation is completed              | gate operator                                |
+| Exit requested and payment is due      | accountant                                   |
+| Paid, or nothing to pay                | gate operator                                |
+| A truck leaves                         | only the `all` chat                          |
+
+1. Create a bot with [@BotFather](https://t.me/BotFather) and add it to your team's groups.
+2. Write something in each group, then list their ids:
+   ```bash
+   KARVON_TELEGRAM_TOKEN='123456:ABC...' python -m karvon.notify chats
+   ```
+3. Say which group gets which role, and send a test message:
+   ```bash
+   KARVON_TELEGRAM_CHATS='customs:-1001234567890 accountant:-1009876543210 all:-1005550001111'
+   python -m karvon.notify test
+   ```
+
+Messages go out after the action is saved, in the background: if Telegram is slow
+or blocked, the terminal keeps working and the failure is only logged. Set
+`KARVON_BASE_URL` to put a link to the visit in each message.
+
 ## How a visit flows
 
 ```
@@ -208,6 +239,10 @@ lifecycle are in [`docs/architecture.md`](docs/architecture.md).
 | `KARVON_SCALE_URL`        | —                        | Weighbridge indicator, see [Weighbridge](#weighbridge) |
 | `KARVON_SCALE_PATTERN`    | built in                 | Regex for the indicator's output, with a `(?P<weight>...)` group |
 | `KARVON_SCALE_TIMEOUT`    | `5`                      | Seconds to wait for a stable weight |
+| `KARVON_TELEGRAM_TOKEN`   | —                        | Bot token from @BotFather; turns on [notifications](#telegram-notifications) |
+| `KARVON_TELEGRAM_CHATS`   | —                        | `role:chat_id` pairs: `customs`, `yard`, `warehouse`, `operator`, `accountant`, `admin` or `all` |
+| `KARVON_TELEGRAM_LANGUAGE`| default language         | Language of the messages |
+| `KARVON_BASE_URL`         | —                        | Public address of Karvon, for links in messages |
 
 ## Roadmap
 
